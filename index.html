@@ -83,8 +83,6 @@ input[type=text]{width:100%;font:inherit;font-size:18px;background:#fff;color:#1
 .n .f.sick:after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.68)}
 .n .nm{display:block;font-size:13px;font-weight:700;line-height:1.3}
 .n .gt{display:inline-block;background:var(--gold);color:var(--dark);border-radius:8px;font-size:11.5px;font-weight:800;padding:0 5px;line-height:1.5;direction:ltr;white-space:nowrap}
-.n.focus .f{animation:ping 1.6s ease-in-out infinite}
-@keyframes ping{50%{box-shadow:0 0 0 6px rgba(127,212,255,.75)}}
 .case{flex:1;overflow-y:auto;background:var(--panel);border-radius:22px 22px 0 0;padding:14px 14px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -10px 30px rgba(0,0,0,.5)}
 .who{display:flex;gap:10px;align-items:center;margin-bottom:10px}
 .who i{width:46px;height:46px;flex:none;border-radius:50%;background:center/cover;border:2px solid var(--gold)}
@@ -225,7 +223,7 @@ const TREES={
 /* תכונות: x=תמיד על X, choose=התלמידים בוחרים אוטוזום או X, mark=אפשר לסמן בעץ */
 const TRAITS={
  blood:{name:"סוג דם",sub:"הגן לסוג הדם נמצא על כרומוזום 9",label:"כרומוזום 9",alleles:["A","B","O"]},
- color:{name:"ראיית צבעים",sub:"הגן לראיית צבעים נמצא על כרומוזום X",x:true,alleles:["תקין","פגוע"],mark:"לסמן בעץ כעיוור צבעים"},
+ color:{name:"ראיית צבעים",sub:"איפה נמצא הגן לראיית צבעים? בדקו את ההשערה שלכם",choose:true,alleles:["תקין","פגוע"],mark:"לסמן בעץ כעיוור צבעים"},
  heart:{name:"מחלת הלב",sub:"איפה נמצא הגן למחלת הלב? בדקו את ההשערה שלכם",choose:true,alleles:["תקין","פגוע"],mark:"לסמן בעץ כחולה"},
  cf:{name:"ציסטיק פיברוזיס",sub:"איפה נמצא הגן? בדקו את ההשערה שלכם",choose:true,alleles:["תקין","פגוע"],affected:["mia","yonatan"]},
  alport:{name:"תסמונת אלפורט",sub:"איפה נמצא הגן? בדקו את ההשערה שלכם",choose:true,alleles:["תקין","פגוע"],affected:["yehali","shachar","ariel"]}
@@ -243,15 +241,15 @@ const EPISODES=[
   next:"רומי נוסעת לפתח תקווה, ומגלה שגם לדוד שלה יש את אותה מחלה שיש לאמא שלה.",
   hint:"עברו שאלה אחר שאלה. רשמו על הכרומוזומים את מה שידוע, ורק אחר כך הסיקו על מה שלא ידוע. כל ילד מקבל אלל אחד מכל הורה.",
   qs:[
-   {tree:"sapir",trait:"blood",who:"noam",line:"דוקטור, משהו בסוגי הדם אצלנו לא מסתדר לי.",focus:["zohar","shira","mor"],
+   {tree:"sapir",trait:"blood",who:"noam",line:"דוקטור, משהו בסוגי הדם אצלנו לא מסתדר לי.",
     facts:{zohar:["סוג דם A"],shira:["סוג דם B"],mor:["סוג דם O"]},
     t:"במשפחת ספיר, זהר הוא בעל סוג דם A ושירה בעלת סוג דם B. לבתם מור יש סוג דם O. מה ניתן להסיק מכך?",
     o:["שני ההורים הם הומוזיגוטיים לאללים שלהם","לפחות אחד ההורים הוא הטרוזיגוטי","שני ההורים חייבים להיות הטרוזיגוטיים","לא ניתן להסיק מסקנות לגבי הגנוטיפ של ההורים"]},
-   {tree:"sapir",trait:"color",who:"daniel",line:"אני מתבלבל בצבעים, בדיוק כמו אבא.",focus:["mor","lidor","paz"],
+   {tree:"sapir",trait:"color",who:"daniel",line:"אני מתבלבל בצבעים, בדיוק כמו אבא.",
     facts:{zohar:["עיוור צבעים"],shira:["אינה עיוורת צבעים"],mor:["אינה סובלת מעיוורון צבעים"],hila:["אינה סובלת מעיוורון צבעים"],noam:["אינו סובל מעיוורון צבעים"],daniel:["סובל מעיוורון צבעים"],lidor:["רואה צבעים"]},
     t:"במשפחה התגלתה מחלת עיוורון צבעים. סבא זהר סובל מעיוורון צבעים, אך סבתא שירה אינה עיוורת צבעים. מבין ילדיהם, מור, הילה ונועם אינם סובלים מעיוורון צבעים, ודניאל סובל מעיוורון צבעים. מה הסבירות שפז, הבת של מור ולידור (שרואה צבעים), תהיה חולה במחלה?",
     o:["0%","25%","50%","100%"]},
-   {tree:"sapir",trait:"heart",who:"zohar",line:"המחלה בלב עוברת אצלנו. ועכשיו גם איתי?",focus:["zohar","noam","hila","itai"],
+   {tree:"sapir",trait:"heart",who:"zohar",line:"המחלה בלב עוברת אצלנו. ועכשיו גם איתי?",
     facts:{zohar:["חולה במחלת הלב"],noam:["חולה במחלת הלב"],hila:["חולה במחלת הלב"],shira:["בריאה"],mor:["בריאה"],daniel:["בריא"],itai:["מתחיל לפתח תסמינים ראשונים"]},
     t:"במשפחת ספיר יש היסטוריה של מחלת לב תורשתית נדירה. זהר חולה בה, וגם נועם והילה חולים בה. שירה, מור ודניאל בריאים, ואיתי הקטן מתחיל לפתח תסמינים ראשונים. איזו תבנית תורשה הכי סבירה למחלה זו?",
     o:["תורשה אוטוזומלית דומיננטית","תורשה אוטוזומלית רצסיבית","תורשה בתאחיזה למין דומיננטית","תורשה בתאחיזה למין רצסיבית"]}]},
@@ -266,15 +264,15 @@ const EPISODES=[
   next:"המנכ\"לית בכבודה ובעצמה נכנסת אליכם למשרד, עם תיק משלה.",
   hint:"התחילו מהחולים בעץ: מי ההורים שלהם ומי הילדים שלהם? שאלו איזה אלל כל אחד מהם חייב לשאת.",
   qs:[
-   {tree:"berk",trait:"cf",who:"romi",line:"גם לאמא וגם לדוד שלי יש את זה. איך זה עובר?",focus:["mia","yonatan"],
+   {tree:"berk",trait:"cf",who:"romi",line:"גם לאמא וגם לדוד שלי יש את זה. איך זה עובר?",
     facts:{mia:["חולה בציסטיק פיברוזיס"],yonatan:["חולה בציסטיק פיברוזיס"]},
     t:"על פי עץ המשפחה של משפחת ברקוביץ, מהו דפוס התורשה הסביר ביותר למחלת הציסטיק פיברוזיס?",
     o:["אוטוזומלי דומיננטי","אוטוזומלי רצסיבי","תאחיזה למין דומיננטי","תאחיזה למין רצסיבי"]},
-   {tree:"berk",trait:"cf",who:"omer",line:"עשינו בדיקה, ושנינו נשאים. מה לגבי הילדים שלנו?",focus:["omer","naama"],
+   {tree:"berk",trait:"cf",who:"omer",line:"עשינו בדיקה, ושנינו נשאים. מה לגבי הילדים שלנו?",
     facts:{omer:["בבדיקה: נשא"],naama:["בבדיקה: נשאית"],mia:["חולה בציסטיק פיברוזיס"],yonatan:["חולה בציסטיק פיברוזיס"]},
     t:"בבדיקות גנטיות גילו עומר ונעמה ששניהם נשאים של ציסטיק פיברוזיס. מה ההסתברות שילד שייוולד להם יהיה חולה במחלה?",
     o:["0%","25%","50%","100%"]},
-   {tree:"berk",trait:"cf",who:"romi",line:"ומה איתי? מה אפשר לדעת עליי?",focus:["romi","mia","dad"],
+   {tree:"berk",trait:"cf",who:"romi",line:"ומה איתי? מה אפשר לדעת עליי?",
     facts:{mia:["חולה בציסטיק פיברוזיס"],yonatan:["חולה בציסטיק פיברוזיס"],romi:["בריאה"],dad:["בריא"]},
     t:"על פי עץ המשפחה של משפחת ברקוביץ אפשר להניח כי רומי:",
     o:["היא בהכרח הומוזיגוטית דומיננטית","היא בהכרח הומוזיגוטית רצסיבית","היא בהכרח הטרוזיגוטית","לא ניתן לדעת בוודאות את הגנוטיפ שלה"]}]},
@@ -288,15 +286,15 @@ const EPISODES=[
   next:"לפני שממשיכים, כולם נשלחים לתת דם. התוצאות בדרך.",
   hint:"שימו לב מי חולה: בנים, בנות או שניהם? ומה מצב ההורים שלהם? לפני שמחשבים סיכוי לילד, בדקו מה הסיכוי שאמו נשאית.",
   qs:[
-   {tree:"gut",trait:"alport",who:"gali",line:"זה חוזר אצלנו במשפחה. תגידו לי איך זה עובר.",focus:["yehali","shachar","ariel"],
+   {tree:"gut",trait:"alport",who:"gali",line:"זה חוזר אצלנו במשפחה. תגידו לי איך זה עובר.",
     facts:{yehali:["חולה בתסמונת אלפורט"],shachar:["חולה בתסמונת אלפורט"],ariel:["חולה בתסמונת אלפורט"]},
     t:"התבוננו במשפחת גוטרמן. מהו דפוס התורשה הסביר ביותר של תסמונת אלפורט?",
     o:["אוטוזומלי דומיננטי","אוטוזומלי רצסיבי","תאחיזה ל‑X דומיננטי","תאחיזה ל‑X רצסיבי"]},
-   {tree:"gut",trait:"alport",who:"gali",line:"ולמה דווקא שחר שלי?",focus:["gali","shalev","shachar"],
+   {tree:"gut",trait:"alport",who:"gali",line:"ולמה דווקא שחר שלי?",
     facts:{shachar:["חולה בתסמונת אלפורט"],gali:["בריאה"],shalev:["בריא"],yehali:["חולה בתסמונת אלפורט"]},
     t:"על פי עץ המשפחה של משפחת גוטרמן, סביר להניח שהסיבה שלשחר יש תסמונת אלפורט היא כי:",
     o:["גלי נשאית של הגן על כרומוזום X","הכרומוזום הנשא אצל גלי אינו כרומוזום מין","המחלה היא בשל מוטציה מקרית אצל שחר","שחר קיבל את המחלה משליו, בעלה של גלי"]},
-   {tree:"gut",trait:"alport",who:"gali",line:"ומה יקרה לילדים של גאיה?",focus:["gaia","gali"],
+   {tree:"gut",trait:"alport",who:"gali",line:"ומה יקרה לילדים של גאיה?",
     facts:{gaia:["בריאה"],gali:["בריאה"]},
     t:"אם גאיה, בתה של גלי, תינשא לישי הבריא וייוולד להם בן, מה הסיכוי שיהיה חולה?",
     o:["0%","25%","50%","100%"]}]},
@@ -309,15 +307,15 @@ const EPISODES=[
   next:"איתי הקטן מגיע לבית החולים.",
   hint:"לכל אדם שני אללים של סוג דם. פענחו אילו אללים יש לכל ילד, והסיקו מאיזה הורה הגיע כל אחד.",
   qs:[
-   {tree:"siblings",trait:"blood",who:"lab",line:"התוצאות של האחים של רומי הגיעו.",focus:["gilad","yitz","danielB"],
+   {tree:"siblings",trait:"blood",who:"lab",line:"התוצאות של האחים של רומי הגיעו.",
     facts:{gilad:["סוג דם AA"],yitz:["סוג דם BB"],danielB:["סוג דם AB"]},
     t:"לרומי יש שלושה אחים עם סוגי דם שונים: גלעד עם סוג דם AA, יצחק עם סוג דם BB ודניאל עם סוג דם AB. מה ניתן להסיק לגבי הגנוטיפ של הוריהם?",
     o:["שניהם חייבים להיות הומוזיגוטיים השונים זה מזה","שניהם חייבים להיות הטרוזיגוטיים השונים זה מזה","אחד הומוזיגוטי ואחד הטרוזיגוטי","שניהם חייבים להיות AB"]},
-   {tree:"tamir",trait:"blood",who:"lab",line:"בדקנו גם את תמיר, אח של איתי.",focus:["tamir"],
+   {tree:"tamir",trait:"blood",who:"lab",line:"בדקנו גם את תמיר, אח של איתי.",
     facts:{tamir:["סוג דם BO"]},
     t:"תמיר, אחיו של איתי, הוא בעל סוג דם BO. מה ניתן להסיק לגבי הוריו של תמיר?",
     o:["לפחות אחד מההורים חייב להיות O","שני ההורים חייבים להיות B","לפחות לאחד ההורים יש אלל B","שני ההורים חייבים להיות הטרוזיגוטיים"]},
-   {tree:"galiParents",trait:"blood",who:"lab",line:"ונשארה המשפחה של המנכ\"לית.",focus:["gali","yehali","carmi"],
+   {tree:"galiParents",trait:"blood",who:"lab",line:"ונשארה המשפחה של המנכ\"לית.",
     facts:{tamar:["הומוזיגוטית לסוג הדם"],hadar:["הומוזיגוט לסוג הדם"],yehali:["נפגע כשקיבל דם מסוג A"],carmi:["נפגעה כשניסו לתת לה דם מסוג B"]},
     t:"תמר והדר, הוריה של גלי, הם הומוזיגוטיים לסוג הדם שלהם. לגבי אחיה של גלי ידוע שיהלי נפגע כשקיבל דם מסוג A, ושכרמי נפגעה כשניסו לתת לה דם מסוג B. על פי מידע זה, מהו סוג הדם של גלי?",
     o:["AB","B","A","O"]}]}
@@ -436,7 +434,7 @@ function treeHTML(){
  const q=Q(),T=TREES[q.tree];
  return `<div class="tree"><svg width="390" height="306" fill="none" stroke="#f6f3ea" stroke-width="2" aria-hidden="true"><path d="${T.lines}"/></svg>
  ${Object.entries(T.at).map(([id,[x,y]])=>{const [name,m]=PEOPLE[id],g=genoText(id,q.trait),sick=isSick(id,q.trait),short=id==="dad"?"אבא":name;return `
-  <button class="n ${m?"":"girl"} ${q.focus.includes(id)?"focus":""}" style="left:${x}px;top:${y}px" data-p="${id}" aria-label="${name}${sick?", מסומן כחולה":""}">
+  <button class="n ${m?"":"girl"}" style="left:${x}px;top:${y}px" data-p="${id}" aria-label="${name}${sick?", מסומן כחולה":""}">
    <span class="f ${sick?"sick":""}" ${faceStyle(id)}></span><span class="nm">${short}</span>${g?`<span class="gt">${g}</span>`:""}</button>`}).join("")}</div>`;
 }
 function fitTree(){
